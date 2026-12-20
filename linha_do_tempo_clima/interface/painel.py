@@ -36,6 +36,7 @@ from qgis.core import (
     QgsColorRampShader,
     QgsCoordinateReferenceSystem,
     QgsCoordinateTransform,
+    QgsCsException,
     QgsFillSymbol,
     QgsProject,
     QgsRasterLayer,
@@ -379,10 +380,11 @@ class PainelLinhaDoTempo(QDockWidget):
         tr = QgsCoordinateTransform(QgsCoordinateReferenceSystem("EPSG:4326"),
                                     self.canvas.mapSettings().destinationCrs(), QgsProject.instance())
         try:
-            self.canvas.setExtent(tr.transformBoundingBox(QgsRectangle(-75, -34.5, -33.5, 6)))
-            self.canvas.refresh()
-        except Exception:
-            pass
+            extensao = tr.transformBoundingBox(QgsRectangle(-75, -34.5, -33.5, 6))
+        except QgsCsException:
+            return  # CRS do projeto não cobre o Brasil: mantém a vista atual
+        self.canvas.setExtent(extensao)
+        self.canvas.refresh()
 
     def closeEvent(self, evento):
         self.botao_play.setChecked(False)

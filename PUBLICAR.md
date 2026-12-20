@@ -68,4 +68,4 @@ Depois de aprovado, qualquer pessoa acha o plugin em Complementos → Gerenciar 
 - [x] `metadata.txt` com descrição em inglês, `homepage`, `repository`, `tracker`, `changelog`, `tags`
 - [x] Pacote com 18 MB, abaixo dos 25 MB; sem `__pycache__`, sem ZIPs no repositório
 - [x] Nome da pasta só com letras, números e `_`
-- [x] README e testes (`pytest linha_do_tempo_clima/testes`)
+- [x] README e testes (`pytest testes`)

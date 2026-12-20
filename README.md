@@ -41,7 +41,7 @@ linha_do_tempo_clima/     o plugin (é isso que vai para o QGIS)
   nucleo/                 as contas da série, sem QGIS (testável com pytest)
   interface/              painel e gráfico
   dados/                  os mapas (um GeoTIFF por variável, uma banda por ano)
-  testes/
+testes/                   testes das contas (pytest testes)
 ferramentas/              scripts da autora: preparar os mapas e empacotar
 ```
 
