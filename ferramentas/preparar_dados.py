@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Prepara os mapas anuais que vão DENTRO do plugin (rodado uma vez, pelo autor).
 
-Fonte: TerraClimate (Abatzoglou et al., 2018), mensal, domínio público (CC0),
+Fonte: TerraClimate v1.1 (Abatzoglou et al., 2026), mensal, 1950–presente, CC BY 4.0,
 lido pelo NetCDF Subset Service do THREDDS da Univ. de Idaho:
   https://tds-proxy.nkn.uidaho.edu/thredds/ncss/grid/agg_terraclimate_<var>_1950_CurrentYear_GLOBE.nc
 recortado no retângulo do Brasil, a cada 3 pixels (horizStride=3 → 0,1°, ~11 km).
@@ -130,7 +130,7 @@ def main(pasta_nc, geojson, saida):
                      "normal": f"{var}_normal_1991_2020.tif"}
         print(var, anos_ok[0], anos_ok[-1], os.path.getsize(arq) // 1024, "KB", f"{p2:.1f}-{p98:.1f}")
     with open(os.path.join(saida, "catalogo.json"), "w", encoding="utf-8") as f:
-        json.dump({"fonte": "TerraClimate (Abatzoglou et al., 2018), CC0",
+        json.dump({"fonte": "TerraClimate v1.1 (Abatzoglou et al., 2026), CC BY 4.0",
                    "resolucao_graus": 0.1, "variaveis": info}, f, ensure_ascii=False, indent=1)
 
 

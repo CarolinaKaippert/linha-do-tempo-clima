@@ -41,7 +41,7 @@ def arquivos_plugin():
     for raiz, dirs, arqs in os.walk(base):
         dirs[:] = sorted(d for d in dirs if d not in IGNORAR)
         for a in sorted(arqs):
-            if a in IGNORAR or a.endswith(".pyc"):
+            if a in IGNORAR or a.endswith((".pyc", ".aux.xml")):
                 continue
             completo = os.path.join(raiz, a)
             yield completo, os.path.join(PLUGIN, os.path.relpath(completo, base))
