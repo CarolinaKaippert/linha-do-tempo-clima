@@ -31,7 +31,9 @@ Os mapas (18 MB) já vêm dentro do plugin, então funciona sem internet logo de
 - Uma anomalia de um único ano mostra **variabilidade** (por exemplo El Niño 2015/16). A tendência de 75 anos mostra **mudança**.
 
 ## Dados e citação
-- TerraClimate: Abatzoglou, J.T. et al. (2018). *TerraClimate, a high-resolution global dataset of monthly climate and climatic water balance from 1958–2015.* Scientific Data 5:170191. Licença CC0 (domínio público).
+- TerraClimate v1.1: Abatzoglou, J.T., Hegewisch, K.C., Yin, C. e Kalashnikov, D.A. (2026). *TerraClimate v1.1, an updated global climate and climatic water balance dataset with climate scenarios.* Scientific Data. Dados: [doi:10.5281/zenodo.23961197](https://doi.org/10.5281/zenodo.23961197), licença CC BY 4.0.
+  A versão 1.1 cobre 1950 até hoje: combina as normais do CHELSA v2.1 e do CRU TS 4.09 com a reanálise ERA5 mês a mês. Os anos antes de 1979 dependem da extensão do ERA5 para trás, que tem menos observações assimiladas, então use 1950–1978 com mais cautela.
+- Artigo original (versão 1.0, 1958–2015): Abatzoglou, J.T. et al. (2018). Scientific Data 5:170191.
 - Limites estaduais: Natural Earth (domínio público).
 - `ferramentas/preparar_dados.py` recria os mapas quando sair um ano novo; `ferramentas/empacotar.py` gera os ZIPs de publicação.
 
@@ -49,4 +51,4 @@ ferramentas/              scripts da autora: preparar os mapas e empacotar
 Abra uma [issue](https://github.com/CarolinaKaippert/linha-do-tempo-clima/issues).
 
 ## Licença
-Código: GNU GPL v2 ou posterior (veja `LICENSE`). Dados: CC0 / domínio público.
+Código: GNU GPL v2 ou posterior (veja `LICENSE`). Dados: TerraClimate sob CC BY 4.0 (cite a fonte ao usar os mapas exportados); limites estaduais do Natural Earth, domínio público.

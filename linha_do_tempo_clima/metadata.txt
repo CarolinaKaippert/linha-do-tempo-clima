@@ -5,9 +5,9 @@ qgisMaximumVersion=4.99
 description=Year-by-year climate maps of Brazil since 1950 (rainfall, temperature, water deficit) with a time slider, anomalies and point trends.
 about=Annual maps of Brazil (TerraClimate, ~11 km, 1950 to the last complete year): total rainfall, mean maximum, minimum and mean temperature, and climatic water deficit. Drag the year slider or press play to animate; switch to anomaly mode (difference from the WMO 1991–2020 normal); click a point to plot its time series with the trend per decade and a Mann-Kendall significance test; export the map of any year as GeoTIFF.
     All maps ship inside the plugin (~18 MB, losslessly compressed GeoTIFFs), so it works offline right after installing. No extra Python libraries are needed.
-    Data: Abatzoglou et al. (2018), TerraClimate, Scientific Data 5:170191 (CC0). State boundaries: Natural Earth (public domain).
+    Data: TerraClimate v1.1 (Abatzoglou, Hegewisch, Yin & Kalashnikov 2026, Scientific Data; doi:10.5281/zenodo.23961197), CC BY 4.0. Years before 1979 rely on the ERA5 back-extension and are less certain. State boundaries: Natural Earth (public domain).
     PT-BR: Mapas anuais do clima do Brasil desde 1950. Arraste o slider e veja o ano, como na linha do tempo do MapBiomas. Interface em português.
-version=1.0.1
+version=1.0.2
 author=Carolina Kaippert Neves
 email=carolinakaippert@gmail.com
 homepage=https://github.com/CarolinaKaippert/linha-do-tempo-clima
@@ -18,6 +18,7 @@ experimental=False
 deprecated=False
 icon=icone.svg
 tags=climate,climatology,brazil,brasil,time series,rainfall,precipitation,temperature,terraclimate,anomaly,trend,mann-kendall,clima
-changelog=1.0.1 Security scan fixes (no bare except; tests moved out of the plugin package).
+changelog=1.0.2 Corrected data citation and license (TerraClimate v1.1, CC BY 4.0). Fixed an error message when unloading the plugin with the point tool active.
+    1.0.1 Security scan fixes (no bare except; tests moved out of the plugin package).
     1.0.0 First public release. Maps recompressed losslessly (29 MB → 18 MB) to fit the official repository.
     0.1.0 Internal version with the maps inside the plugin.

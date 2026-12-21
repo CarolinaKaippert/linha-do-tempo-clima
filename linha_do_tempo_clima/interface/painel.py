@@ -393,4 +393,9 @@ class PainelLinhaDoTempo(QDockWidget):
 
     def limpar(self):
         self.timer.stop()
+        # solta a ferramenta de clique antes de o painel ser apagado: senão o
+        # QGIS avisa "deactivated" para um botão que já não existe
+        self.ferramenta.deactivated.disconnect()
+        if self.canvas.mapTool() == self.ferramenta:
+            self.canvas.unsetMapTool(self.ferramenta)
         self._limpar_temp()
