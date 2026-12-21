@@ -2,12 +2,12 @@
 name=Linha do Tempo do Clima (Brazil Climate Timeline)
 qgisMinimumVersion=3.28
 qgisMaximumVersion=4.99
-description=Year-by-year climate maps of Brazil since 1950 (rainfall, temperature, water deficit) with a time slider, anomalies and point trends.
-about=Annual maps of Brazil (TerraClimate, ~11 km, 1950 to the last complete year): total rainfall, mean maximum, minimum and mean temperature, and climatic water deficit. Drag the year slider or press play to animate; switch to anomaly mode (difference from the WMO 1991–2020 normal); click a point to plot its time series with the trend per decade and a Mann-Kendall significance test; export the map of any year as GeoTIFF.
+description=Year-by-year climate maps of Brazil since 1950 (rainfall, temperature, water deficit) with a time slider, anomalies, point and polygon trends (Sen's slope + Mann-Kendall).
+about=Annual maps of Brazil (TerraClimate, ~11 km, 1950 to the last complete year): total rainfall, mean maximum, minimum and mean temperature, and climatic water deficit. Drag the year slider or press play to animate; switch to anomaly mode (difference from the WMO 1991–2020 normal); click a point to plot its time series with Sen's slope per decade and a Mann-Kendall significance test; pick any polygon layer (municipality, watershed, farm) to plot the area-weighted mean series, clip the map to it, or build a table with the mean, the anomaly of the year and the trend of every polygon; export the map of any year (clipped or not) as GeoTIFF and the series as CSV.
     All maps ship inside the plugin (~18 MB, losslessly compressed GeoTIFFs), so it works offline right after installing. No extra Python libraries are needed.
     Data: TerraClimate v1.1 (Abatzoglou, Hegewisch, Yin & Kalashnikov 2026, Scientific Data; doi:10.5281/zenodo.23961197), CC BY 4.0. Years before 1979 rely on the ERA5 back-extension and are less certain. State boundaries: Natural Earth (public domain).
-    PT-BR: Mapas anuais do clima do Brasil desde 1950. Arraste o slider e veja o ano, como na linha do tempo do MapBiomas. Interface em português.
-version=1.0.2
+    PT-BR: Mapas anuais do clima do Brasil desde 1950. Arraste o slider e veja o ano, como na linha do tempo do MapBiomas. Série e tendência por ponto ou por polígono (município, bacia, fazenda). Interface em português.
+version=1.1.0
 author=Carolina Kaippert Neves
 email=carolinakaippert@gmail.com
 homepage=https://github.com/CarolinaKaippert/linha-do-tempo-clima
@@ -17,8 +17,9 @@ category=Raster
 experimental=False
 deprecated=False
 icon=icone.svg
-tags=climate,climatology,brazil,brasil,time series,rainfall,precipitation,temperature,terraclimate,anomaly,trend,mann-kendall,clima
-changelog=1.0.2 Corrected data citation and license (TerraClimate v1.1, CC BY 4.0). Fixed an error message when unloading the plugin with the point tool active.
+tags=climate,climatology,brazil,brasil,time series,rainfall,precipitation,temperature,terraclimate,anomaly,trend,mann-kendall,sen slope,zonal statistics,polygon,clima
+changelog=1.1.0 Sen's slope next to the Mann-Kendall test in the chart (Mann-Kendall now corrects for ties). New "area of interest" box: area-weighted mean series of any polygon layer (or only the selected features), map clipped to the area (also when exporting), and a per-polygon table layer with mean, anomaly of the year, Sen's slope, Mann-Kendall p and least-squares slope. Save the chart series as CSV. Chart title wraps in narrow panels.
+    1.0.2 Corrected data citation and license (TerraClimate v1.1, CC BY 4.0). Fixed an error message when unloading the plugin with the point tool active.
     1.0.1 Security scan fixes (no bare except; tests moved out of the plugin package).
     1.0.0 First public release. Maps recompressed losslessly (29 MB → 18 MB) to fit the official repository.
     0.1.0 Internal version with the maps inside the plugin.

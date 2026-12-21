@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Gráfico da série anual de um ponto, desenhado à mão com QPainter.
+"""Gráfico da série anual de um ponto ou de uma área, desenhado à mão com QPainter.
 
 Desenhar com QPainter evita depender do matplotlib (que nem sempre vem no
 QGIS do Mac) e deixa o gráfico leve e instantâneo.
 """
 import numpy as np
-from qgis.PyQt.QtCore import QPointF, QRectF, Qt
+from qgis.PyQt.QtCore import QPointF, QRect, QRectF, Qt
 from qgis.PyQt.QtGui import QColor, QFont, QPainter, QPen
 from qgis.PyQt.QtWidgets import QSizePolicy, QWidget
 
@@ -29,6 +29,7 @@ DIR = _enum(Qt, "AlignmentFlag", "AlignRight")
 CENTRO = _enum(Qt, "AlignmentFlag", "AlignCenter")
 TOPO = _enum(Qt, "AlignmentFlag", "AlignTop")
 VCENTRO = _enum(Qt, "AlignmentFlag", "AlignVCenter")
+QUEBRA = _enum(Qt, "TextFlag", "TextWordWrap")
 EXPANDIR = _enum(QSizePolicy, "Policy", "Expanding")
 
 
@@ -36,11 +37,11 @@ class GraficoSerie(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setMinimumHeight(190)
+        self.setMinimumHeight(210)
         self.setSizePolicy(EXPANDIR, EXPANDIR)
         self.anos = None
         self.valores = None
-        self.titulo = "Clique em 📍 e depois num ponto do mapa para ver a série."
+        self.titulo = "Clique em 📍 e depois num ponto do mapa, ou escolha uma área, para ver a série."
         self.unidade = ""
         self.ano_atual = None
         self.cor = QColor("#01665e")
@@ -66,12 +67,15 @@ class GraficoSerie(QWidget):
         fonte.setPointSizeF(8.5)
         p.setFont(fonte)
         p.setPen(QColor("#333"))
-        p.drawText(QRectF(6, 2, w - 12, 34), ESQ | TOPO, self.titulo)
+        # o título quebra linha sozinho quando o painel é estreito
+        bloco = p.fontMetrics().boundingRect(QRect(6, 2, w - 12, h), ESQ | TOPO | QUEBRA, self.titulo)
+        alt_titulo = bloco.height() + 4
+        p.drawText(QRectF(6, 2, w - 12, alt_titulo), ESQ | TOPO | QUEBRA, self.titulo)
         if self.anos is None or not np.isfinite(self.valores).any():
             p.end()
             return
 
-        m_esq, m_dir, m_top, m_base = 46, 10, 40, 22
+        m_esq, m_dir, m_top, m_base = 46, 10, alt_titulo + 6, 22
         area = QRectF(m_esq, m_top, w - m_esq - m_dir, h - m_top - m_base)
         ok = np.isfinite(self.valores)
         vmin, vmax = float(self.valores[ok].min()), float(self.valores[ok].max())
@@ -111,8 +115,8 @@ class GraficoSerie(QWidget):
         for i in range(len(pts) - 1):
             p.drawLine(pts[i], pts[i + 1])
 
-        # Tendência
-        inc, b = serie.tendencia_por_decada(self.anos, self.valores)
+        # Tendência: reta de Sen (mediana das inclinações), par do Mann-Kendall
+        inc, b = serie.sen_por_decada(self.anos, self.valores)
         if np.isfinite(inc):
             p.setPen(QPen(QColor("#d73027"), 1.4, TRACEJADO))
             p.drawLine(QPointF(x(a0), y(inc / 10 * a0 + b)), QPointF(x(a1), y(inc / 10 * a1 + b)))
